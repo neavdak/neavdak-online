@@ -9,41 +9,37 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="page">
+    <a class="back-link" href="../index.html">&larr; Naveed Akhtar</a>
 
-  <header class="site-header">
-    <nav class="nav-pill" aria-label="Primary navigation">
-      <a class="brand" href="../index.html">
-        <span class="brand-mark">NA</span>
-        <span>Naveed Akhtar</span>
-      </a>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="../index.html#work">Work</a>
-        <a class="btn btn-primary btn-sm" href="../resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+    <article>
+      <h1>Spotting SaaS "Complexity Traps" with Embeddings &amp; BCG Matrices</h1>
+      <div class="article-meta">Naveed Akhtar &middot; Case note on AI Product Mining &amp; Complexity-Cost Dashboard</div>
+
+      <p>Engineering teams track bug counts and sprint velocity; product and finance teams track ARR and churn. Rarely do both datasets sit on the same decision screen. That gap creates "Complexity Traps"—features that absorb outsized maintenance bandwidth while generating minimal customer value.</p>
+
+      <h2>1. Turning Unstructured Logs into Feature Economics</h2>
+      <p>In <a href="https://github.com/neavdak/An-AI-Product-Mining-Complexity-Cost-Dashboard" target="_blank" rel="noopener">AI Product Mining &amp; Complexity-Cost Dashboard</a>, I combined four enterprise inputs—product catalogs, feature usage telemetry, engineering maintenance logs, and unstructured customer feedback—into one FastAPI + Plotly.js pipeline.</p>
+      <ul>
+        <li><strong>Theme clustering:</strong> Customer tickets are embedded with sentence-transformers and indexed in FAISS, clustered with KMeans, and labeled (~88% untagged feedback attribution accuracy on the benchmark dataset).</li>
+        <li><strong>Normalized scoring:</strong> Every feature receives a Complexity Index (engineering hours, ticket drag) and an ROI Index (attributed revenue and adoption).</li>
+      </ul>
+
+      <h2>2. Translating Scores into MBA Decision Frameworks</h2>
+      <p>Numbers alone don't drive alignment across engineering and leadership. Instead of stopping at raw tables, the dashboard renders standard management views—a Complexity-ROI matrix, a BCG Growth-Share Matrix, Product Lifecycle stages, and an executive memo recommending <strong>Invest, Retain, Refactor, Monitor, or Sunset</strong> per feature.</p>
+
+      <h2>3. Benchmark Takeaway</h2>
+      <p>On the 42-feature synthetic SaaS benchmark ("Nimbus", 24 months, ~1,600 tickets), 13 features consumed 48% of engineering capacity (~29 FTE) while generating only 4% of revenue. Modeling a sunset scenario for 8 low-ROI features freed ~18 FTE for a modeled ~&#8377;6 Cr/yr net gain—making the business case instantly clear to both engineers and executives.</p>
+    </article>
+
+    <footer class="site-footer">
+      <span>Naveed Akhtar &middot; Bengaluru</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="mailto:neavdak@gmail.com">neavdak@gmail.com</a>
       </div>
-    </nav>
-  </header>
-
-  <main class="article-wrap">
-    <a class="article-back" href="../index.html#writing">&larr; Back to neavdak.online</a>
-    <h1>Spotting SaaS "Complexity Traps" with Embeddings &amp; BCG Matrices</h1>
-    <div class="article-meta">By Naveed Akhtar &middot; Case Note on AI Product Mining &amp; Complexity-Cost Dashboard</div>
-
-    <p>Engineering teams track bug counts and sprint velocity; product and finance teams track ARR and churn. Rarely do both datasets sit on the same decision screen. That gap creates "Complexity Traps"—features that absorb outsized maintenance bandwidth while generating minimal customer value.</p>
-
-    <h2>1. Turning Unstructured Logs into Feature Economics</h2>
-    <p>In <a href="https://github.com/neavdak/An-AI-Product-Mining-Complexity-Cost-Dashboard" target="_blank" rel="noopener">AI Product Mining &amp; Complexity-Cost Dashboard</a>, I combined four enterprise inputs—product catalogs, feature usage telemetry, engineering maintenance logs, and unstructured customer feedback—into one FastAPI + Plotly.js pipeline.</p>
-    <ul>
-      <li><strong>Theme clustering:</strong> Customer tickets are embedded with sentence-transformers and indexed in FAISS, clustered with KMeans, and labeled (~88% untagged feedback attribution accuracy on the benchmark dataset).</li>
-      <li><strong>Normalized scoring:</strong> Every feature receives a Complexity Index (engineering hours, ticket drag) and an ROI Index (attributed revenue and adoption).</li>
-    </ul>
-
-    <h2>2. Translating Scores into MBA Decision Frameworks</h2>
-    <p>Numbers alone don't drive alignment across engineering and leadership. Instead of stopping at raw tables, the dashboard renders standard management views—a Complexity-ROI matrix, a BCG Growth-Share Matrix, Product Lifecycle stages, and an executive memo recommending <strong>Invest, Retain, Refactor, Monitor, or Sunset</strong> per feature.</p>
-
-    <h2>3. Benchmark Takeaway</h2>
-    <p>On the 42-feature synthetic SaaS benchmark ("Nimbus", 24 months, ~1,600 tickets), 13 features consumed 48% of engineering capacity (~29 FTE) while generating only 4% of revenue. Modeling a sunset scenario for 8 low-ROI features freed ~18 FTE for a modeled ~&#8377;6 Cr/yr net gain—making the business case instantly clear to both engineers and executives.</p>
-  </main>
+    </footer>
+  </div>
 </body>
 </html>

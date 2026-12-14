@@ -9,45 +9,41 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="page">
+    <a class="back-link" href="../index.html">&larr; Naveed Akhtar</a>
 
-  <header class="site-header">
-    <nav class="nav-pill" aria-label="Primary navigation">
-      <a class="brand" href="../index.html">
-        <span class="brand-mark">NA</span>
-        <span>Naveed Akhtar</span>
-      </a>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="../index.html#work">Work</a>
-        <a class="btn btn-primary btn-sm" href="../resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+    <article>
+      <h1>Shipping Air-Gapped RAG Under Defense Hardware Limits</h1>
+      <div class="article-meta">Naveed Akhtar &middot; Based on AI/ML internship at Research Centre Imarat (RCI), DRDO</div>
+
+      <p>When teams prototype Retrieval-Augmented Generation (RAG) with hosted APIs, latency budgets and data boundaries rarely feel tight. Building for an on-premises, air-gapped defense environment changes every design trade-off from day one.</p>
+
+      <h2>1. Security Constraints Define the Architecture</h2>
+      <p>At Research Centre Imarat (RCI), DRDO, the requirement from 50+ scientists was unambiguous: zero external network calls, zero cloud dependency, and full audit compliance for internal technical documentation workflows. That immediately meant local embeddings, local vector indexing (FAISS/ChromaDB), and containerized pipelines (Docker and MLflow) built to run on-site.</p>
+
+      <h2>2. Retrieval Precision Beats Larger Models</h2>
+      <p>On constrained edge hardware, throwing a massive model at noisy context hurts both accuracy and response time. Semantic chunking paired with a custom re-ranker kept retrieved passages compact and high-signal so smaller local models stayed grounded without blowing through memory limits.</p>
+
+      <h2>3. Cutting Edge Latency by ~35%</h2>
+      <p>To make responses snappy on NVIDIA Jetson-class hardware, we focused on execution efficiency rather than cosmetic prompt tweaks:</p>
+      <ul>
+        <li><strong>INT8 quantization:</strong> Reduced memory footprint and accelerated matrix operations without sacrificing retrieval-grounded answer quality.</li>
+        <li><strong>TensorRT kernel tuning &amp; dynamic batch scheduling:</strong> Smoothed inference spikes across concurrent queries.</li>
+        <li><strong>Result:</strong> ~35% reduction in end-to-end latency while maintaining strict offline compliance.</li>
+      </ul>
+
+      <h2>4. What This Taught Me About Product Decisions</h2>
+      <p>Users do not adopt a technically clever pipeline if it leaks data, fails compliance audits, or feels sluggish. Carrying that lesson into <a href="https://github.com/neavdak/AgenticRAG-Eval" target="_blank" rel="noopener">AgenticRAG-Eval</a> and my MBA studies at BMSCE shaped how I scope AI products today: define constraints and evaluation gates before writing a single line of model code.</p>
+    </article>
+
+    <footer class="site-footer">
+      <span>Naveed Akhtar &middot; Bengaluru</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="mailto:neavdak@gmail.com">neavdak@gmail.com</a>
       </div>
-    </nav>
-  </header>
-
-  <main class="article-wrap">
-    <a class="article-back" href="../index.html#writing">&larr; Back to neavdak.online</a>
-    <h1>Shipping Air-Gapped RAG Under Defense Hardware Limits</h1>
-    <div class="article-meta">By Naveed Akhtar &middot; Based on AI/ML Engineering Internship at Research Centre Imarat (RCI), DRDO</div>
-
-    <p>When teams prototype Retrieval-Augmented Generation (RAG) with hosted APIs, latency budgets and data boundaries rarely feel tight. Building for an on-premises, air-gapped defense environment changes every design trade-off from day one.</p>
-
-    <h2>1. Security Constraints Define the Architecture</h2>
-    <p>At Research Centre Imarat (RCI), DRDO, the requirement from 50+ scientists was unambiguous: zero external network calls, zero cloud dependency, and full audit compliance for internal technical documentation workflows. That immediately meant local embeddings, local vector indexing (FAISS/ChromaDB), and containerized pipelines (Docker and MLflow) built to run on-site.</p>
-
-    <h2>2. Retrieval Precision Beats Larger Models</h2>
-    <p>On constrained edge hardware, throwing a massive model at noisy context hurts both accuracy and response time. Semantic chunking paired with a custom re-ranker kept retrieved passages compact and high-signal so smaller local models stayed grounded without blowing through memory limits.</p>
-
-    <h2>3. Cutting Edge Latency by ~35%</h2>
-    <p>To make responses snappy on NVIDIA Jetson-class hardware, we focused on execution efficiency rather than cosmetic prompt tweaks:</p>
-    <ul>
-      <li><strong>INT8 quantization:</strong> Reduced memory footprint and accelerated matrix operations without sacrificing retrieval-grounded answer quality.</li>
-      <li><strong>TensorRT kernel tuning &amp; dynamic batch scheduling:</strong> Smoothed inference spikes across concurrent queries.</li>
-      <li><strong>Result:</strong> ~35% reduction in end-to-end latency while maintaining strict offline compliance.</li>
-    </ul>
-
-    <h2>4. What This Taught Me About Product Decisions</h2>
-    <p>Users do not adopt a technically clever pipeline if it leaks data, fails compliance audits, or feels sluggish. Carrying that lesson into <a href="https://github.com/neavdak/AgenticRAG-Eval" target="_blank" rel="noopener">AgenticRAG-Eval</a> and my MBA studies at BMSCE shaped how I scope AI products today: define constraints and evaluation gates before writing a single line of model code.</p>
-  </main>
+    </footer>
+  </div>
 </body>
 </html>
